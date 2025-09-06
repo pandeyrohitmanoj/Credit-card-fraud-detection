@@ -1,13 +1,7 @@
-import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.preprocessing import OneHotEncoder, StandardScaler, RobustScaler, OrdinalEncoder, LabelEncoder
-from sklearn.compose import ColumnTransformer
-import seaborn as sns
+from sklearn.preprocessing import RobustScaler
 from imblearn.over_sampling import SMOTE
-from sklearn.model_selection import StratifiedShuffleSplit, cross_val_score , StratifiedKFold
-from sklearn.metrics import precision_recall_curve, average_precision_score
-from data_exploration import df
+from .data_exploration import df
 
 smote = SMOTE(sampling_strategy=0.25)
 
@@ -18,7 +12,7 @@ df[['Time', 'Amount']] = robust_scaler.fit_transform(df[['Time', 'Amount']])
 
 X = df.drop('Class',axis=1)
 y = df['Class']
-X_sampled, y_sampled = smote.fit_resample(X,y)
+X_sampled, y_sampled = smote.fit_resample(X,y)[:2]
 
 def show_sampled_dataset():
     value_counts = y_sampled.value_counts()
